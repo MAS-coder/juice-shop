@@ -19,3 +19,8 @@ jobs:
         with:
           fetch-depth: 0   # 過去の履歴もすべて取得する
       - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --verbose
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker run --rm -v "$PWD:/src" semgrep/semgrep:1.100.0 semgrep scan --config p/default --error
