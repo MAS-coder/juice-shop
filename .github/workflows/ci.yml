@@ -26,3 +26,9 @@ jobs:
         with:
           fetch-depth: 0
       - run: docker run --rm -v "$PWD:/src" -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src semgrep/semgrep:1.100.0 semgrep scan --config p/default --error --baseline-commit=8dc1e0503fdeead525906f1eac789e0bfa8cfc00
+  image-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t juice-shop .
+      - run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.69.3 image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed juice-shop
