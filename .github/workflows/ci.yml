@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - run: docker build -t juice-shop .
       - run: docker run -d --name app -p 3000:3000 juice-shop
-      - run: curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:3001
+      - run: curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:3000
       - if: always()
         run: docker logs app
   secrets:
@@ -39,5 +39,5 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - run: docker build -t juice-shop .
       - run: docker run -d --name app -p 3000:3000 juice-shop
-      - run: curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:3001
+      - run: curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:3000
       - run: docker run --rm --network host ghcr.io/zaproxy/zaproxy:2.16.1 zap-baseline.py -t http://localhost:3000 -I
