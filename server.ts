@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: MIT
  */
 import i18n from 'i18n'
-import cors from 'cors'
 import fs from 'node:fs'
 import yaml from 'js-yaml'
 import config from 'config'
@@ -180,8 +179,8 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   app.use(compression())
 
   /* Bludgeon solution for possible CORS problems: Allow everything! */
-  app.options('*', cors())
-  app.use(cors())
+  // app.options('*', cors())
+  // app.use(cors())
 
   /* Security middleware */
   app.use(helmet.noSniff())
